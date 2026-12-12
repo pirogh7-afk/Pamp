@@ -5,9 +5,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source
+        run: |
+          curl -L https://github.com{{ github.repository }}/archive/refs/heads/main.zip -o repo.zip
+          unzip -q repo.zip
+          mv *-main/* .
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
