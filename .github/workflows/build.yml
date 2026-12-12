@@ -7,9 +7,9 @@ jobs:
     steps:
       - name: Download source
         run: |
-          curl -L https://github.com{{ github.repository }}/archive/refs/heads/main.zip -o repo.zip
+          curl -L https://github.com -o repo.zip
           unzip -q repo.zip
-          mv *-main/* .
+          mv Pamp-main/* .
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -24,3 +24,4 @@ jobs:
         with:
           name: TGBridge-Android12
           path: app/build/outputs/apk/debug/app-debug.apk
+concurrency:
